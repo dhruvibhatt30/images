@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>The input pattern attribute</h1>
+
+<p>A form with a password field that must contain 8 or more characters:</p>
+
+<form >
+<label for="us">Password:</label>
+  <input type="text" id="us" name="us" >
+
+  <label for="pwd">Password:</label>
+  <input type="text" id="pwd" name="pwd" >
+  <input type="button" value="validate" onclick="fun()">
+</form>
+<script>
+	function fun()
+	{
+		//var p=/(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[\.!@#$%^&*()-])\w+/;
+		var l=/[a-z]/;
+		var u=/[A-Z]/;
+		var n=/[0-9]/;
+		var s=/\W/;
+		var sp=/\s/;
+		var us=/(^_|^@|^[0-9])/;
+		var usern=document.getElementById('us').value;
+		var t=document.getElementById('pwd').value;
+		if(t.length<8)
+		{
+			console.log("length less than 8");
+		}
+		if(l.test(t)==false || u.test(t)==false || n.test(t)==false || s.test(t)==false || sp.test(t)==true)
+		{
+			console.log("incorrect");
+		}
+		else
+		{
+			console.log("correct");
+		}
+		//console.log(p.test(t));
+		
+	}
+</script>
+</body>
+</html>

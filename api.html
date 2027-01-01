@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API demo</title>
+</head>
+<body>
+
+    <img src="" alt="" id="im" height="300px" width="300px">
+    <script>
+  const im = document.getElementById("im");
+
+  function loadDog() {
+    fetch("https://dog.ceo/api/breeds/image/random")
+      .then(res => res.json())
+      .then(d => {
+        im.src = d.message;
+        console.log(d.status);
+      })
+      .catch(e => console.error("Image cannot load", e));
+  }
+
+  loadDog();                  // show the first image right away
+  setInterval(loadDog, 2000); // then a new one every 2 seconds
+</script>
+</body>
+</html>

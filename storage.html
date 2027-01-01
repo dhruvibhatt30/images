@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage Document</title>
+    <script>
+        function storeData(){
+            var username = document.getElementById("username").value;
+            var email = document.getElementById("email").value;
+            sessionStorage.setItem("username", username);
+            sessionStorage.setItem("email", email);
+            alert("Data stored in sessionStorage");
+        }
+        function retrieveData(){
+            var username = sessionStorage.getItem("username");
+            var email = sessionStorage.getItem("email");
+            alert("Retrieved Data:\nUsername: " + username + "\nEmail: " + email);
+        }
+            function removeEmail(){
+                sessionStorage.removeItem("email");
+                alert("Email removed from sessionStorage");
+            }
+            function clearstore(){
+                sessionStorage.clear();
+                alert("All data cleared from sessionStorage");
+            }
+            function lstoreData(){
+            var username = document.getElementById("username").value;
+            var email = document.getElementById("email").value;
+            localStorage.setItem("username", username);
+            localStorage.setItem("email", email);
+            alert("Data stored in localStorage");
+        }
+        function lretrieveData(){
+            var username = localStorage.getItem("username");
+            var email = localStorage.getItem("email");
+            alert("Retrieved Data:\nUsername: " + username + "\nEmail: " + email);
+        }
+            function lremoveEmail(){
+                localStorage.removeItem("email");
+                alert("Email removed from localStorage");
+            }
+            function lclearstore(){
+                localStorage.clear();
+                alert("All data cleared from localStorage");
+            }
+    </script>
+</head>
+<body>
+    <form>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username"><br><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"><br><br>
+        <button type="button" onclick="storeData()">Store Data</button>
+        <button type="button" onclick="retrieveData()">Retrieve Data</button>
+        <button type="button" onclick="removeEmail()">Remove Email</button>
+        <button type="button" onclick="clearstore()">Clear Storage</button>
+        <button type="button" onclick="lstoreData()">Local Store Data</button>
+        <button type="button" onclick="lretrieveData()">Local Retrieve Data</button>
+        <button type="button" onclick="lremoveEmail()">Local Remove Email</button>
+        <button type="button" onclick="lclearstore()">Local Clear Storage</button>
+    </form>
+</body>
+</html>
